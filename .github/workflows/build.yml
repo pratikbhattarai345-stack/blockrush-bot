@@ -10,7 +10,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
       - run: |
-          z=$(ls -t *.zip 2>/dev/null | head -1); if [ -n "$z" ]; then unzip -oq "$z" -d src; cd src; fi
+          z=$(ls *.zip 2>/dev/null | sort -V | tail -1); if [ -n "$z" ]; then echo "Building $z"; unzip -oq "$z" -d src; cd src; fi
           gradle assembleDebug
           cp app/build/outputs/apk/debug/*.apk "$GITHUB_WORKSPACE/BlockRushBot.apk"
       - uses: actions/upload-artifact@v4
